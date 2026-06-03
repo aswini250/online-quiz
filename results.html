@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluation Metrics Reports Console</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f1f5f9; text-align: center; padding: 50px 20px; }
+        .score-card { max-width: 500px; margin: 0 auto; background: white; padding: 40px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .score-digits { font-size: 4rem; font-weight: bold; color: #2563eb; margin: 20px 0; }
+        .home-action { display: inline-block; background-color: #0f172a; color: white; padding: 12px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 25px; }
+    </style>
+</head>
+<body>
+
+    <div class="score-card">
+        <h2>Performance Evaluation Terminated Successfully</h2>
+        <p>Your processed calculation marks database results tracking system summary statistics metric statement points:</p>
+        
+        <div class="score-digits" id="numeric-render">0 / 0</div>
+        <p id="grade-assessment-string" style="font-weight: bold; color:#475569;"></p>
+
+        <a href="index.html" class="home-action" onclick="sessionStorage.clear();">🔄 Return Main Dashboard Console</a>
+    </div>
+
+    <script>
+        const metricsParams = new URLSearchParams(window.location.search);
+        const grandTotalUnits = metricsParams.get('total') || 0;
+        const verifiedCorrectUnits = sessionStorage.getItem('interim_score_matrix') || 0;
+
+        document.getElementById('numeric-render').innerText = `${verifiedCorrectUnits} / ${grandTotalUnits}`;
+        
+        const calculationRatio = verifiedCorrectUnits / grandTotalUnits;
+        const textTargetNode = document.getElementById('grade-assessment-string');
+        
+        if(calculationRatio === 1) {
+            textTargetNode.innerText = "🌟 Perfect Analytics Metric Score achieved successfully!";
+        } else if (calculationRatio >= 0.5) {
+            textTargetNode.innerText = "👍 Satisfactory compilation status execution criteria verified.";
+        } else {
+            textTargetNode.innerText = "⚠️ Review target engineering material references documentation files structures.";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active Quiz Directories</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f1f5f9; padding: 20px; }
+        .list-container { max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .back-home { display: inline-block; margin-bottom: 20px; text-decoration: none; color: #2563eb; font-weight: bold; }
+        .quiz-card { border: 1px solid #e2e8f0; padding: 20px; border-radius: 8px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; background-color: #f8fafc; }
+        .start-action-btn { background-color: #2563eb; color: white; padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.9rem; }
+        .empty-state { text-align: center; color: #64748b; padding: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="list-container">
+        <a href="index.html" class="back-home">⬅ Return Home Dashboard</a>
+        <h2>Available Active Examinations</h2>
+        <hr style="border: 0; border-top: 1px solid #e2e8f0; margin-bottom: 20px;">
+        
+        <div id="quiz-anchor-node"></div>
+    </div>
+
+    <script>
+        const fetchedRepo = JSON.parse(localStorage.getItem('system_quizzes_repo')) || [];
+        const displayNode = document.getElementById('quiz-anchor-node');
+
+        if(fetchedRepo.length === 0) {
+            displayNode.innerHTML = `<div class="empty-state">
+                <p>⚠️ No live quizzes structural assets compiled inside localized local storage registries.</p>
+                <a href="create-quiz.html" style="color:#2563eb;">Configure one now</a>
+            </div>`;
+        } else {
+            fetchedRepo.forEach(quiz => {
+                const card = document.createElement('div');
+                card.className = 'quiz-card';
+                card.innerHTML = `
+                    <div>
+                        <h3 style="margin:0 0 5px 0; color:#0f172a;">${quiz.title}</h3>
+                        <small style="color:#64748b;">Total Evaluations: ${quiz.questions.length} Items</small>
+                    </div>
+                    <a href="take-quiz.html?id=${quiz.id}" class="start-action-btn">Launch Test 🚀</a>
+                `;
+                displayNode.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>

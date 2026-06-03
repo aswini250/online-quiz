@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create System Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            padding: 20px;
+        }
+        .form-container {
+            max-width: 700px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .back-btn { text-decoration: none; color: #64748b; font-weight: bold; display: block; margin-bottom: 20px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; }
+        input[type="text"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .question-block {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .btn-submit {
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        @media (max-width: 600px) { .options-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <a href="index.html" class="back-btn">⬅ Back to Home</a>
+        <h2>Configure & Deploy Quiz</h2>
+        
+        <form id="quiz-builder-form">
+            <div class="form-group">
+                <label for="quizTitle">Quiz Title Topic Name:</label>
+                <input type="text" id="quizTitle" placeholder="e.g., Core Java Evaluation" required>
+            </div>
+
+            <div class="question-block">
+                <h3>Question Block 1</h3>
+                <div class="form-group">
+                    <input type="text" id="qText" placeholder="Enter target query formulation text statement" required>
+                </div>
+                <div class="options-grid">
+                    <input type="text" id="optA" placeholder="Option A Value" required>
+                    <input type="text" id="optB" placeholder="Option B Value" required>
+                    <input type="text" id="optC" placeholder="Option C Value" required>
+                    <input type="text" id="optD" placeholder="Option D Value" required>
+                </div>
+                <div class="form-group">
+                    <label for="correctAnswer">Designate Verified System Target Answer:</label>
+                    <select id="correctAnswer">
+                        <option value="A">Option A</option>
+                        <option value="B">Option B</option>
+                        <option value="C">Option C</option>
+                        <option value="D">Option D</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">💾 Commit & Save System Quiz</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('quiz-builder-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('quizTitle').value;
+            const question = document.getElementById('qText').value;
+            const a = document.getElementById('optA').value;
+            const b = document.getElementById('optB').value;
+            const c = document.getElementById('optC').value;
+            const d = document.getElementById('optD').value;
+            const correct = document.getElementById('correctAnswer').value;
+
+            const structuredQuizPayload = {
+                id: 'quiz_' + Date.now(),
+                title: title,
+                questions: [{
+                    question: question,
+                    options: { A: a, B: b, C: c, D: d },
+                    correct: correct
+                }]
+            };
+
+            let localDB = JSON.parse(localStorage.getItem('system_quizzes_repo')) || [];
+            localDB.push(structuredQuizPayload);
+            localStorage.setItem('system_quizzes_repo', JSON.stringify(localDB));
+
+            alert('✅ Quiz object structured and committed securely to local framework repository storage data layer!');
+            window.location.href = 'quiz-list.html';
+        });
+    </script>
+</body>
+</html>

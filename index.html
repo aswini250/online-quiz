@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Quiz Maker - Dashboard</title>
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --secondary-slate: #475569;
+            --bg-light: #f8fafc;
+            --card-white: #ffffff;
+            --text-dark: #0f172a;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+        }
+        .dashboard-container {
+            max-width: 900px;
+            margin: 50px auto;
+            background: var(--card-white);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        header h1 {
+            color: var(--primary-blue);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        header p {
+            color: var(--secondary-slate);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+        .portal-grid {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+        }
+        .portal-card {
+            flex: 1;
+            border: 2px solid #e2e8f0;
+            padding: 30px;
+            border-radius: 12px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .portal-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-blue);
+        }
+        .portal-card h3 {
+            margin-top: 0;
+            font-size: 1.4rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn-creator { background-color: var(--primary-blue); color: white; }
+        .btn-taker { background-color: var(--secondary-slate); color: white; }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .portal-grid { flex-direction: column; }
+            .dashboard-container { margin: 10px; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <header>
+            <h1>📝 Online Quiz Maker</h1>
+            <p>Create custom interactive evaluation sheets or attempt active examinations instantly.</p>
+        </header>
+
+        <div class="portal-grid">
+            <div class="portal-card">
+                <h3>🛠️ Creator Studio</h3>
+                <p>Draft multiple choice structural queries, input key validation systems, and deploy tests.</p>
+                <a href="create-quiz.html" class="btn btn-creator">Build New Quiz</a>
+            </div>
+           
+        </div>
+    </div>
+
+</body>
+</html>

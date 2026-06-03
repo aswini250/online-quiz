@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active Test Environment Console</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #0f172a; color: white; padding: 20px; }
+        .engine-container { max-width: 650px; margin: 50px auto; background: #1e293b; padding: 35px; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .option-strip { background: #334155; padding: 14px; border-radius: 8px; margin-top: 12px; cursor: pointer; display: flex; align-items: center; border: 2px solid transparent; transition: all 0.2s; }
+        .option-strip:hover { background: #475569; border-color: #3b82f6; }
+        .option-strip.selected { background: #1e3a8a; border-color: #3b82f6; }
+        .footer-navigation { margin-top: 30px; display: flex; justify-content: space-between; align-items: center; }
+        .nav-btn { background-color: #10b981; border: none; color: white; padding: 12px 24px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="engine-container">
+        <div id="meta-progress" style="color: #94a3b8; font-weight: bold; margin-bottom: 10px;"></div>
+        <h2 id="question-header-display" style="margin-top:0;"></h2>
+        
+        <div id="options-stack-node"></div>
+
+        <div class="footer-navigation">
+            <span style="color:#94a3b8;">Select your choice metrics carefully.</span>
+            <button id="submit-step-btn" class="nav-btn">Lock Target & Submit ➡️</button>
+        </div>
+    </div>
+
+    <script>
+        const activeUrlParams = new URLSearchParams(window.location.search);
+        const selectedQuizId = activeUrlParams.get('id');
+        const datasets = JSON.parse(localStorage.getItem('system_quizzes_repo')) || [];
+        const contextQuizObj = datasets.find(q => q.id === selectedQuizId);
+
+        let activeIndex = 0;
+        let selectedChoiceRef = null;
+
+        if(!contextQuizObj) {
+            alert('Fatal initialization tracking runtime context error.');
+            window.location.href = 'quiz-list.html';
+        }
+
+        function buildInteractiveQuestionFrame() {
+            selectedChoiceRef = null;
+            const datasetItem = contextQuizObj.questions[activeIndex];
+            document.getElementById('meta-progress').innerText = `EVALUATION TRACK: QUESTION ${activeIndex + 1} OF ${contextQuizObj.questions.length}`;
+            document.getElementById('question-header-display').innerText = datasetItem.question;
+            
+            const stackNode = document.getElementById('options-stack-node');
+            stackNode.innerHTML = '';
+
+            Object.entries(datasetItem.options).forEach(([key, stringVal]) => {
+                const rowStrip = document.createElement('div');
+                rowStrip.className = 'option-strip';
+                rowStrip.innerText = `[${key}] - ${stringVal}`;
+                rowStrip.onclick = () => {
+                    document.querySelectorAll('.option-strip').forEach(n => n.classList.remove('selected'));
+                    rowStrip.classList.add('selected');
+                    selectedChoiceRef = key;
+                };
+                stackNode.appendChild(rowStrip);
+            });
+        }
+
+        document.getElementById('submit-step-btn').onclick = () => {
+            if(!selectedChoiceRef) {
+                alert('Please register selection parameter marker node array configuration choices matrix prior advancing!');
+                return;
+            }
+            
+            // Log global runtime storage configuration scoring structures inside window runtime properties context state
+            const evaluationCorrectTargetValue = contextQuizObj.questions[activeIndex].correct;
+            let currentRuntimeScoreTotal = parseInt(sessionStorage.getItem('interim_score_matrix')) || 0;
+            
+            if(selectedChoiceRef === evaluationCorrectTargetValue) {
+                currentRuntimeScoreTotal++;
+                sessionStorage.setItem('interim_score_matrix', currentRuntimeScoreTotal);
+            }
+
+            // Redirect metrics processing terminal execution engine
+            window.location.href = `results.html?total=${contextQuizObj.questions.length}`;
+        };
+
+        buildInteractiveQuestionFrame();
+    </script>
+</body>
+</html>
